@@ -16,17 +16,18 @@ Adds new frame sequentially to the given open GIF stream.
 1. `pGIF`:`CGIF*`: GIF handle (priorly created with cgif_newgif)
 1. `pConfig`:`CGIF_FrameConfig*`: Pointer to the configuration for the new frame to be added; can be changed after _cgif_addframe_() returns - CGIF keeps an internal copy.
 ### Return value
-Returns 0 on success; else error code.
+Returns **CGIF_OK** on success or an [error code](#Result_codes).
 
 ***
 
 ## `cgif_close()`
 ### Description
 Closes the given GIF stream.
+If a previous call to `cgif_addframe` failed, the previous error code will be returned.
 ### Parameters
 1. `pGIF`:`CGIF*`: GIF handle (priorly created with cgif_newgif)
 ### Return value
-Returns 0 on success; else error code.
+Returns **CGIF_OK** on success or an [error code](#Result_codes).
 
 ***
 
@@ -62,5 +63,14 @@ Returns 0 on success; else error code.
 * `CGIF_FRAME_ATTR_USE_LOCAL_TABLE`: Use a local color table for a frame (local color table is not used by default)
 * `CGIF_FRAME_GEN_USE_TRANSPARENCY`: Use transparency optimization (set pixels that are identical to previous frame to transparent - might decrease size)
 * `CGIF_FRAME_GEN_USE_DIFF_WINDOW`: Do encoding just for the sub-window that has changed from the previous frame (decreases size)
+
+# Result codes
+* `CGIF_OK`: everything OK. The GIF stream is still valid.
+* `CGIF_EWRITE`: writing GIF data failed (via fwrite() or callback).
+* `CGIF_EALLOC`: allocating memory failed.
+* `CGIF_ECLOSE`: final call to fclose failed
+* `CGIF_EOPEN`: failed to open output file.
+* `CGIF_EINDEX`: user provided invalid index in image data.
+* `CGIF_ERROR`: something unspecified failed.
 
 
