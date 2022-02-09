@@ -53,14 +53,17 @@ Returns **CGIF_OK** on success or an [error code](#Result_codes).
 1. `genFlags`:`uint32_t`:  Flags that determine how the Frame is generated.
 1. `delay`:`uint16_t`: delay before the next frame is shown (units of 0.01s). Only evaluated if GIF_ATTR_IS_ANIMATED is set.
 1. `numLocalPaletteEntries`:`uint16_t`: Number of palette entries provided with pLocalPalette. MUST be >= 1 if CGIF_FRAME_ATTR_USE_LOCAL_TABLE is set.
+1. `transIndex`:`uint8_t`: Transparency index. Only used when either `CGIF_FRAME_ATTR_HAS_SET_TRANS` or `CGIF_FRAME_ATTR_HAS_ALPHA` is set.
 
 ***
 
 # Flags
 * `CGIF_ATTR_IS_ANIMATED`: Make an animated GIF (default is non-animated GIF).
 * `CGIF_ATTR_NO_GLOBAL_TABLE`: Disable global color table (global color table is default)
-* `CGIF_ATTR_HAS_TRANSPARENCY`: First entry in the color table contains transparency
+* `CGIF_ATTR_HAS_TRANSPARENCY`: First entry in all color tables (index: 0) contains transparency (alpha channel)
 * `CGIF_FRAME_ATTR_USE_LOCAL_TABLE`: Use a local color table for a frame (local color table is not used by default)
+* `CGIF_FRAME_ATTR_HAS_ALPHA`: Frame contains transparency/alpha channel (index set via `transIndex` field)
+* `CGIF_FRAME_ATTR_HAS_SET_TRANS`: Transparency setting (which pixels are identical to previos frame) provided by user (`transIndex` field)
 * `CGIF_FRAME_GEN_USE_TRANSPARENCY`: Use transparency optimization (set pixels that are identical to previous frame to transparent - might decrease size)
 * `CGIF_FRAME_GEN_USE_DIFF_WINDOW`: Do encoding just for the sub-window that has changed from the previous frame (decreases size)
 
